@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+<title>Kay Jay Dalid | IT Professional</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background: #fcfcfc;
+}
+
+/* NAVIGATION */
+header {
+    background: #081e3f;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    display: block;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: #1f3e7a;
+    border-radius: 5px;
+}
+
+/* Dropdown */
+nav ul li ul {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    background: #112240;
+    display: none;
+    flex-direction: column;
+    min-width: 180px;
+    border-radius: 5px;
+}
+
+nav ul li:hover ul {
+    display: flex;
+}
+
+nav ul li ul li a {
+    padding: 10px;
+}
+
+/* Mobile menu */
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(211, 220, 233, 0.7), rgba(22, 61, 121, 0.7)),
+    url('https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    padding: 15px;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: #0a192f;
+}
+
+/* ABOUT */
+.about {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 60px;
+    font-size: 20px;
+  
+}
+
+.about img {
+    width: 35%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+    
+}
+.work {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 60px;
+    font-size: 15px;
+
+}
+
+
+.work img {
+    width: 35%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+}
+
+
+.training {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 60px;
+    font-size: 15px;
+
+}
+
+
+.training img {
+    width:40%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+}
+
+/* SKILLS */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* PROJECTS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-card div {
+    padding: 15px;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #0a192f;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #0a192f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #bed0eb;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul li ul {
+        position: static;
+    }
+
+    nav ul li:hover ul {
+        display: none;
+        
+    }
+
+    nav ul li.active ul {
+        display: flex;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav-container">
+<div class="logo">Kay Jay Dalid</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav>
+<ul id="menu">
+<li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#work">Work Experience</a></li>
+<li><a href="#training">Certifications</a></li>
+<li>
+<a href="#">Services ▾</a>
+<ul>
+<li><a href="#">Web Development</a></li>
+<li><a href="#">CCTV Installations</a></li>
+<li><a href="#">Cloud Solutions</a></li>
+<li><a href="#">Data Analytics</a></li>
+<li><a href="#">Hardware & Software Support</a></li>
+<li><a href="#">Graphic Designing</a></li>
+<li><a href="#">Network Configurations</a></li>
+</ul>
+</li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div>
+<h1>IT Professional & Solutions Architect</h1>
+<p>Delivering secure, scalable, and innovative technology solutions and data analysis.</p>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="about">
+<img src="icon1.jpg" alt="Profile Image" >
+
+<div>
+<p>I am a passionate IT professional with 8+ years of working experience in various sectors as IT Professional that focuses on system architecture, 
+cloud infrastructure, and cybersecurity. I specialize in building scalable enterprise systems and secure digital solutions.
+I am an IT operations business partner with a wealth of technical and software application troubleshooting experience as well as system administration.
+renowned for providing top-notch solutions, maximizing system performance, and raising corporate output, looking to contribute my technical know-how and creative problem-solving skills to a progressive company.
+ Beyond my professional work, I enjoy exploring emerging technologies, contributing to open-source projects, gaming, and staying active through fitness and outdoor adventures.</p>
+</div>
+</div>
+</section>
+
+<section id="work">
+<h2 class="section-title">Work Experience</h2>
+<div class="work">
+<img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Work Experience" >
+
+<div>
+<h3>FEDERAL EXPRESS PACIFIC LLC</h3>
+            <h4>IT Specialist</h4>
+            <h4>Pampanga, Clark, Philippines</h4>
+<h4>March 2025 - Present</h4>
+            <p> Duties and Resposibilites</p>
+            <ul>
+              <li>Deliver technical advice to users, proposing strategies to achieve short- and long-term objectives for investments,
+business and estate planning with minimal risk.</ul>
+<li>Develop, review, and update the company assets portfolios for 2000+ high value devices AUM (Assets Under
+Management).</ul>
+<li>Ensure maximum users' satisfaction by providing exceptional and professional service, enhancing user's satisfaction
+ratings within the SLAs. Working closely with specialists from other groups, in certain areas.</ul>
+<li>Diagnosed and resolved hardware, software, and network issues.</ul>
+  <li>Collaborated with cross-functional teams to support cloud migration, system upgrades, security enhancements.</ul>
+    <li>Documented troubleshooting procedures and improved IT knowledgebase resources.</ul>
+    </ul>
+</div>
+</div>
+    <div class="work">
+    <img src="https://images.unsplash.com/photo-1484807352052-23338990c6c6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Work Experience" >
+<div>
+    <h3>HIJO RESOURCES CORP.</h3>
+    <h4>IT Specialist II</h4>
+    <h4>Tagum City, Philippines</h4>
+<h4>November 2022 - January 2025</h4>
+    <p> Duties and Resposibilites</p>
+    <ul>
+      <li>Handling Project Management and Vendor Management.</ul>
+<li>Designed, deployed, and maintained systems, applications, networks, improving performance by 99.99%.</ul>
+<li>Contributed to successful rollout of project adding new server for the data center and implementation of company
+policies.</ul>
+<li>Collaborated with cross-functional teams to support cloud migration, system upgrades, security enhancements.</ul>
+<li>Documented troubleshooting procedures and improved IT knowledgebase resources.</ul>
+<li>Served both as ITBP and IT Budget Manager.</ul>
+</ul>
+</div>
+</div>
+     <div class="work">
+    <img src="https://images.unsplash.com/photo-1553775282-20af80779df7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Work Experience" >
+<div>
+    <h3>ROADSIDE ASSISTANCE</h3>
+    <h4>Customer Service Representative /Dispatcher/ Retention Specialist</h4>
+    <h4>Dallas, Texas, USA</h4>
+<h4>September. 2020 – October 2022</h4>
+    <p> Duties and Resposibilites</p>
+    <ul>
+      <li>Served as the primary point of contact for more than 100 clients.</ul>
+<li>Managed the portfolios of several major clients within the state assigned.</ul>
+<li>Monitored client progress on service requests and identified potential barriers, communicating with teams proactively
+to keep schedules on track.</ul>
+<li>Oversee market research to identify emerging trends, customer needs, and competitor strategies.</ul>
+<li>Doing inbound and outbound calls.</ul>
+<li>Dispatching 3rd party drivers in doing the client's request. Scheduling appointments for customers concerns.</ul>
+<li>Keeping all client's records for future engagements.</ul>
+<li>Handling retention status for clients' requests regarding payment concerns.</ul>   
+</ul>
+</div>
+</div>
+</section>
+
+<section id="training">
+<h2 class="section-title">Certifications</h2>
+<div class="training">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm16NWRuanZnZTkzb2M1bTloc3h1aTNlOWJxdmlieTV4Z3RpbnA5aiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JUXtbHuixcZKeGJEro/giphy.gif" alt="training" >
+<div>
+    <h3>As an IT professional, I have taken various courses that will help me succeed in this field.</h3> 
+    <h4>Here are some of my trainings:</h4>
+<ul>
+<li>Power BI Certified Data Engineer – Hijo Resources Corporation, Tagum City, Philippines.</ul>
+<li>Computer Hardware Servicing NCII (TESDA) – MIT-PESFA Scholar, Tagum City, Philippines.</ul>
+<li>Microsoft M365 Office Administrator - Hijo Resources Corporation, Tagum City, Philippines.</ul>
+<li>American Council on the Teaching of Foreign Languages, – Western Australia, Perth.</ul>
+<li>Company Branding - Hijo Resources Corporation, Tagum City, Philippines.</ul>
+<li>Project Management/ People Management – Brigham Young University Laie, Hawaii, USA.</ul>
+<li>ITIL 4 Foundation Training - Hijo Resources Corporation, Tagum City, Philippines</ul>
+<li>SIEM Training – Panda Cybersecurity – Centurion, Cape Town, South Africa.</ul>   
+ <li>People Management International Shared Services Training – Asian Institute of Management, BGC, Taguig City.</ul>   
+
+</div>
+</div>
+</section>
+</section>
+
+<section>
+<h2 class="section-title">Technical Skills</h2>
+<div class="skills-container">
+<div class="skill">Cloud Computing (AWS, Azure, M365, GoDaddy)</div>
+<div class="skill">Cybersecurity & Risk Management</div>
+<div class="skill">Data Engineering & Analytics</div>
+<div class="skill">Database Administration</div>
+<div class="skill">System Administration</div>
+<div class="skill">Network Administration</div>
+<div class="skill">Asset Management</div>
+<div class="skill">Project Management</div>
+<div class="skill">Vendor Management</div>
+<div class="skill">L2 and L3 Support</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Featured Projects</h2>
+<div class="projects">
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHN1NXJmOXVub2xtNWJmbmJrYXB1dzhkdnA2NHF1Z3poYm85cWJmMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/jN9S0faVsUUfdaY50J/giphy.gif" alt="">
+<div>
+<h3>Enterprise Server Storage Migration</h3>
+<p>Successfully migrated on-prem systems and applications to NEW Server Storage infrastructure.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXZxY3Ntc2JhNGJob2V6anJ0ZDJmcmlwdTVxcHpvODgxbjh3bmVnaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/077i6AULCXc0FKTj9s/giphy.gif" alt="">
+<div>
+<h3>Cybersecurity & Risk Management</h3>
+<p>Implemented zero-trust architecture reducing breaches by 70%.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmhtMnExcmVpZzl6cG91c3VoeTF2aWRqdDg3OGhsYzU3YjNuZ2VhZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Zx1KzuQBR8wIbrm81t/giphy.gif" alt="">
+<div>
+<h3>Network Administration</h3>
+<p>Managed and optimized enterprise network infrastructure for improved performance and security.</p>
+</div>
+</div>
+
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWZ1NTA1YWdpeG5qY2ZhNWhveG1rNHhoOW8yOHh0aW0zYmcxd254dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QBvHYx6taXPwCHqTRR/giphy.gif" alt="">
+<div>
+<h3>Data Engineering & Analytics</h3>
+<p>Designing scalable data pipelines and analytics platforms for enterprise clients.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3hnZGkxZno1cTNwaWc5OGNlcDdvcGZweGFsYWN0a3VhODQ0djNnaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZgTR3UQ9XAWDvqy9jv/giphy.gif" alt="">
+<div>
+<h3>Custom Web Platform</h3>
+<p>Maintaining a scalable monitoring web applications host and domain serving different business units monthly.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGk1aGNhcmEwajVpNWg0YW9wcHZzY2VjNnZwajc2dHQzanlhN2p5eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ideOXim9WoYZRhyoHv/giphy.gif" alt="">
+<div>
+<h3>Asset Management</h3>
+<p>Managed and optimized enterprise asset inventory and lifecycle management.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGd5cjNjeXBveHA1b3E0cnA2NnZwZGpubGQydXljbmI5cDVneGhoYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26XnKrhH2tIX5EHL2w/giphy.gif" alt="">
+<div>
+<h3>MSP Services</h3>
+<p>Provided managed services for enterprise clients, ensuring system reliability and performance.</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1572177812156-58036aae439c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+<div>
+<h3>Project Management</h3>
+<p>Managed enterprise projects from initiation to closure, ensuring successful delivery within scope, time, and budget constraints.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+<div class="contact">
+<p>Interested in working together? Let’s connect.</p>
+<a href="mailto:kaydalid@email.com">Send Email</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Kay Jay Dalid | My Portfolio</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
